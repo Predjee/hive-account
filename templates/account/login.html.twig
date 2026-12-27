@@ -1,0 +1,12 @@
+{#- The page to log in. What it asks is in `_login.html.twig`. Read `result`: `sent`, `busy`, `invalid` or empty, and
+    `back`: the page of the account somebody wanted. -#}
+{% extends '@YiggleHive/shared/pages/_site_page.html.twig' %}
+
+{% block title %}{{ 'yiggle_hive.account.login.title'|trans({}, 'yiggle_hive') }}{% endblock %}
+
+{% block page_content %}
+    <div class="{{ hive_class('page_card') }}">
+        {% block login_title %}<h1 class="{{ hive_class('page_title') }}">{{ 'yiggle_hive.account.login.title'|trans({}, 'yiggle_hive') }}</h1>{% endblock %}
+        {% block login %}{% include '@YiggleHive/account/_login.html.twig' with { result: result, back: back|default(null) } only %}{% endblock %}
+    </div>
+{% endblock %}
